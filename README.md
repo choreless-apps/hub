@@ -5,8 +5,8 @@ Windows tools for office chores, and the articles about those jobs.
 
 | Tool | Hub page | Website |
 | --- | --- | --- |
-| Link Migrator for Excel, Word and PowerPoint | [/link-migrator/](https://choreless.pages.dev/link-migrator/) | [office-link-migrator.aayush-c2684.workers.dev](https://office-link-migrator.aayush-c2684.workers.dev/) |
-| Splitmark | [/splitmark/](https://choreless.pages.dev/splitmark/) | [splitmark.aayush-c2684.workers.dev](https://splitmark.aayush-c2684.workers.dev/) |
+| Link Migrator for Excel, Word and PowerPoint | [/link-migrator/](https://choreless.pages.dev/link-migrator/) | [office-link-migrator.choreless.workers.dev](https://office-link-migrator.choreless.workers.dev/) |
+| Splitmark | [/splitmark/](https://choreless.pages.dev/splitmark/) | [splitmark.choreless.workers.dev](https://splitmark.choreless.workers.dev/) |
 
 ## How it's built
 

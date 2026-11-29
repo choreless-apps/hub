@@ -35,8 +35,8 @@ Choreless is run by Aayush Choudhary, an individual software developer in Pune, 
 
 Email [choreless.apps@outlook.com](mailto:choreless.apps@outlook.com). Questions about a specific tool
 are also answered on its help page:
-[Link Migrator help](https://office-link-migrator.aayush-c2684.workers.dev/help.html) and
-[Splitmark help](https://splitmark.aayush-c2684.workers.dev/help).
+[Link Migrator help](https://office-link-migrator.choreless.workers.dev/help.html) and
+[Splitmark help](https://splitmark.choreless.workers.dev/help).
 
 </div>
 </div>
