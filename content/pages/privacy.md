@@ -1,8 +1,8 @@
 +++
 title = "Privacy"
-description = "What the BoringWare website records about visits: no cookies, no tracking across sites, and anonymous page view counts from Cloudflare Web Analytics."
+description = "What the Choreless website records about visits: no cookies, no tracking across sites, and anonymous page view counts from Cloudflare Web Analytics."
 path = "/privacy/"
-lead = "This website sets no cookies and keeps nothing about you as a person. Each BoringWare app has its own privacy policy, linked below."
+lead = "This website sets no cookies and keeps nothing about you as a person. Each Choreless app has its own privacy policy, linked below."
 updated = 2026-11-27
 +++
 
@@ -18,7 +18,7 @@ updated = 2026-11-27
 
 ## What this site records
 
-This policy covers this website (boringware.pages.dev).
+This policy covers this website (choreless.pages.dev).
 
 - **No cookies** and no local storage. There are no accounts, forms or comments here.
 - **Visit counts.** This site uses Cloudflare Web Analytics to count page views, the page a
@@ -52,7 +52,7 @@ connection each app makes is to activate and occasionally re-check its licence.
 
 ## Contact
 
-Questions: [boringware@outlook.com](mailto:boringware@outlook.com).
+Questions: [choreless.apps@outlook.com](mailto:choreless.apps@outlook.com).
 
 </div>
 </div>

@@ -10,17 +10,17 @@
 # Every sentence here must be true of the product and of Excel/Acrobat as they are today.
 
 [site]
-name = "BoringWare"
-url = "https://boringware.pages.dev"   # canonical origin, no trailing slash
-tagline = "Small Windows tools for boring office jobs"
-seo_title = "BoringWare: fix broken Excel links, split PDFs into named files"
+name = "Choreless"
+url = "https://choreless.pages.dev"   # canonical origin, no trailing slash
+tagline = "Small Windows tools for office chores"
+seo_title = "Choreless: fix broken Excel links, split PDFs into named files"
 description = "Windows tools for tedious office jobs: fix broken Excel, Word and PowerPoint links after a file server move, and split one combined PDF into separate, named invoices. Files stay on your PC."
 author = "Aayush Choudhary"
-email = "boringware@outlook.com"
+email = "choreless.apps@outlook.com"
 lang = "en"
 # Paste the content value of Google's <meta name="google-site-verification"> here (Search Console,
 # URL-prefix property). Leave empty until then. Bing can import the property from Google.
-google_site_verification = "r_3uMUiGZRTP1hxruApkG7qDFu5cveKVRo7IYMHMF6U"
+google_site_verification = ""
 # Optional: the content value of Bing's <meta name="msvalidate.01">. Not needed if Bing Webmaster
 # Tools imports the site from Search Console. The product sites are verified the same way, with
 # no analytics (their privacy policies).

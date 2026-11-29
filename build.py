@@ -1,4 +1,4 @@
-"""Build the BoringWare hub into dist/.
+"""Build the Choreless hub into dist/.
 
     python3 build.py            # published pages only (what deploy.sh uses)
     python3 build.py --drafts   # also drafts and future-dated articles, marked and noindexed, for previewing
@@ -33,7 +33,7 @@ DIST = ROOT / "dist"
 CFG = tomllib.loads((CONTENT / "site.toml").read_text(encoding="utf-8"))
 SITE = CFG["site"]
 PRODUCTS = {p["key"]: p for p in CFG["products"]}
-BRAND_KEY = "boringware"  # `product = "boringware"` for articles about the brand itself
+BRAND_KEY = "choreless"  # `product = "choreless"` for articles about the brand itself
 
 MD_EXTENSIONS = ["extra", "sane_lists", "admonition", "smarty", "toc"]
 MD_CONFIG = {
@@ -193,7 +193,7 @@ ORG = {
     "@id": url("/#org"),
     "name": SITE["name"],
     "url": url("/"),
-    "logo": url("/img/boringware-logo-512.png"),
+    "logo": url("/img/choreless-logo-512.png"),
     "email": SITE["email"],
     "founder": {"@type": "Person", "name": SITE["author"]},
 }
@@ -267,7 +267,7 @@ def layout(
     <p>&copy; {dt.date.today().year} {esc(SITE["name"])} &middot; {esc(SITE["author"])}</p>
     <nav aria-label="Footer"><a href="/#tools">Tools</a><a href="/blog/">Articles</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/feed.xml">Feed</a><a href="mailto:{esc(SITE["email"])}">{esc(SITE["email"])}</a></nav>
   </div>
-  <p class="fine">Microsoft, Windows, Excel, Word, PowerPoint and SharePoint are trademarks of the Microsoft group of companies. BoringWare is not affiliated with Microsoft or Adobe.</p>
+  <p class="fine">Microsoft, Windows, Excel, Word, PowerPoint and SharePoint are trademarks of the Microsoft group of companies. Choreless is not affiliated with Microsoft or Adobe.</p>
 </footer>
 </div>"""
     return "\n".join(x for x in head if x) + "\n" + shell + "\n</body>\n</html>\n"
@@ -611,7 +611,7 @@ def page_blog(articles: list[Article]) -> str:
             )
     brand = [a for a in articles if a.product == BRAND_KEY]
     if brand:
-        sections.append(f'<h2 id="boringware">About {esc(SITE["name"])}</h2>{post_list(brand, show_tag=False)}')
+        sections.append(f'<h2 id="choreless">About {esc(SITE["name"])}</h2>{post_list(brand, show_tag=False)}')
     answers = "".join(
         f'<div class="card"><p class="label">{esc(p["name"])}</p>{question_list(p)}</div>' for p in PRODUCTS.values()
     )
@@ -652,7 +652,7 @@ def page_links(articles: list[Article]) -> str:
     )
     latest_block = f'<h2>Latest articles</h2><div class="stack">{latest}<a href="/blog/">All articles</a></div>' if latest else ""
     body = f"""<main id="main" class="links-page wrap">
-  <img class="logo" src="/img/boringware-logo-512.png" alt="BoringWare logo" width="84" height="84">
+  <img class="logo" src="/img/choreless-logo-512.png" alt="Choreless logo" width="84" height="84">
   <h1>{esc(SITE["name"])}</h1>
   <p class="note">{esc(SITE["tagline"])}.</p>
   {latest_block}

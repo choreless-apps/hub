@@ -1,4 +1,4 @@
-"""Make the hub's brand images: favicon.ico, apple-touch-icon.png and the default social card.
+"""Make the hub's brand images: favicon.ico, apple-touch-icon.png, the logo and the default social card.
 
 Run once after changing the look; the outputs are committed in static/.
     python3 tools/make_images.py
@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 STATIC = Path(__file__).resolve().parent.parent / "static"
-BG = (28, 32, 40)  # matches the BoringWare logo in the Splitmark repo (docs/branding)
+BG = (28, 32, 40)  # same dark tile as the product logos
 FG = (255, 255, 255)
 MUTED = (200, 207, 220)
 ACCENT = (122, 162, 255)
@@ -36,13 +36,13 @@ def font(weight: str, size: int) -> ImageFont.FreeTypeFont:
 
 
 def mark(size: int, fill: tuple = BG) -> Image.Image:
-    """The BW mark on a rounded dark square, drawn at 4x and scaled down for clean edges."""
+    """The C mark on a rounded dark square, drawn at 4x and scaled down for clean edges."""
     big = size * 4
     img = Image.new("RGBA", (big, big), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     d.rounded_rectangle([0, 0, big - 1, big - 1], radius=big // 5, fill=fill)
-    f = font("bold", int(big * 0.5))
-    d.text((big / 2, big / 2), "BW", font=f, fill=FG, anchor="mm")
+    f = font("bold", int(big * 0.6))
+    d.text((big / 2, big / 2), "C", font=f, fill=FG, anchor="mm")
     return img.resize((size, size), Image.LANCZOS)
 
 
@@ -52,9 +52,18 @@ def og_card() -> Image.Image:
     d = ImageDraw.Draw(img)
     tile = mark(160, fill=(52, 60, 76))
     img.paste(tile, (80, 80), tile)
-    d.text((80, 300), "BoringWare", font=font("bold", 96), fill=FG)
-    d.text((80, 420), "Small Windows tools for boring office jobs.", font=font("regular", 44), fill=MUTED)
-    d.text((80, 520), "boringware.pages.dev", font=font("regular", 34), fill=ACCENT)
+    d.text((80, 300), "Choreless", font=font("bold", 96), fill=FG)
+    d.text((80, 420), "Small Windows tools for office chores.", font=font("regular", 44), fill=MUTED)
+    d.text((80, 520), "choreless.pages.dev", font=font("regular", 34), fill=ACCENT)
+    return img
+
+
+def logo(size: int = 512) -> Image.Image:
+    """Square brand logo: the C mark with the name underneath (About page, structured data)."""
+    img = Image.new("RGB", (size, size), BG)
+    d = ImageDraw.Draw(img)
+    d.text((size / 2, size * 0.42), "C", font=font("bold", int(size * 0.44)), fill=FG, anchor="mm")
+    d.text((size / 2, size * 0.75), "Choreless", font=font("bold", int(size * 0.1)), fill=MUTED, anchor="mm")
     return img
 
 
@@ -62,7 +71,8 @@ def main() -> None:
     mark(256).save(STATIC / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
     mark(180).convert("RGB").save(STATIC / "apple-touch-icon.png")
     og_card().save(STATIC / "img" / "og-default.png", optimize=True)
-    print("wrote favicon.ico, apple-touch-icon.png, img/og-default.png")
+    logo().save(STATIC / "img" / "choreless-logo-512.png", optimize=True)
+    print("wrote favicon.ico, apple-touch-icon.png, img/og-default.png, img/choreless-logo-512.png")
 
 
 if __name__ == "__main__":

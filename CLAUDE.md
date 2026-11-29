@@ -1,6 +1,6 @@
-# CLAUDE.md: BoringWare hub site
+# CLAUDE.md: Choreless hub site
 
-The public hub at https://boringware.pages.dev: brand home, one page per product, and the SEO
+The public hub at https://choreless.pages.dev: brand home, one page per product, and the SEO
 articles from the marketing plan (`../boringware-marketing-plan.md`, outside this repo). This repo
 is **public**: never commit anything private (Dodo IDs beyond public checkout pages, secrets,
 customer data, internal plans, real customer files).
@@ -30,7 +30,7 @@ customer data, internal plans, real customer files).
 ```bash
 python3 build.py            # must pass (no ERROR lines) before every commit
 python3 build.py --drafts   # preview only; never deploy this output
-./deploy.sh                 # build + `wrangler pages deploy` to project "boringware"
+./deploy.sh                 # build + `wrangler pages deploy` to project "choreless"
 ```
 
 ## Git

@@ -1,12 +1,12 @@
-# BoringWare
+# Choreless
 
-Source of [boringware.pages.dev](https://boringware.pages.dev): the home of BoringWare's small
-Windows tools for boring office jobs, and the articles about those jobs.
+Source of [choreless.pages.dev](https://choreless.pages.dev): the home of Choreless's small
+Windows tools for office chores, and the articles about those jobs.
 
 | Tool | Hub page | Website |
 | --- | --- | --- |
-| Link Migrator for Excel, Word and PowerPoint | [/link-migrator/](https://boringware.pages.dev/link-migrator/) | [office-link-migrator.aayush-c2684.workers.dev](https://office-link-migrator.aayush-c2684.workers.dev/) |
-| Splitmark | [/splitmark/](https://boringware.pages.dev/splitmark/) | [splitmark.aayush-c2684.workers.dev](https://splitmark.aayush-c2684.workers.dev/) |
+| Link Migrator for Excel, Word and PowerPoint | [/link-migrator/](https://choreless.pages.dev/link-migrator/) | [office-link-migrator.aayush-c2684.workers.dev](https://office-link-migrator.aayush-c2684.workers.dev/) |
+| Splitmark | [/splitmark/](https://choreless.pages.dev/splitmark/) | [splitmark.aayush-c2684.workers.dev](https://splitmark.aayush-c2684.workers.dev/) |
 
 ## How it's built
 
