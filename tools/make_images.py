@@ -11,7 +11,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 STATIC = Path(__file__).resolve().parent.parent / "static"
-BG = (28, 32, 40)  # same dark tile as the product logos
+BG = (28, 32, 40)  # social card background
+BLUE = (31, 99, 189)  # the brand blue, same as the app icons (--brand in style.css)
 FG = (255, 255, 255)
 MUTED = (200, 207, 220)
 ACCENT = (122, 162, 255)
@@ -35,14 +36,27 @@ def font(weight: str, size: int) -> ImageFont.FreeTypeFont:
     raise SystemExit(f"No {weight} font found; install fonts-noto-core or fonts-dejavu")
 
 
-def mark(size: int, fill: tuple = BG) -> Image.Image:
-    """The C mark on a rounded dark square, drawn at 4x and scaled down for clean edges."""
-    big = size * 4
+def mark(size: int, radius: bool = True) -> Image.Image:
+    """The Choreless mark: one stroke that is a C and a tick, white on the brand blue.
+
+    Same geometry as static/favicon.svg (a 64-unit square). Drawn at 8x and scaled down so the
+    edges stay clean; radius=False fills the whole square (apple-touch-icon: iOS rounds it).
+    """
+    k = size * 8 / 64
+    big = round(64 * k)
     img = Image.new("RGBA", (big, big), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle([0, 0, big - 1, big - 1], radius=big // 5, fill=fill)
-    f = font("bold", int(big * 0.6))
-    d.text((big / 2, big / 2), "C", font=f, fill=FG, anchor="mm")
+    d.rounded_rectangle([0, 0, big - 1, big - 1], radius=round(14 * k) if radius else 0, fill=BLUE)
+    w = 7.5 * k
+    cx = cy = 32 * k
+    r = 15 * k
+    # The C: from the bottom (72 deg) clockwise round the left side to the top right (308 deg).
+    d.arc([cx - r - w / 2, cy - r - w / 2, cx + r + w / 2, cy + r + w / 2], 72, 308,
+          fill=FG, width=round(w))  # fmt: skip
+    a, b = (36.64 * k, 46.27 * k), (54 * k, 20 * k)  # the tick's long stroke
+    d.line([a, b], fill=FG, width=round(w))
+    for x, y in ((41.23 * k, 20.18 * k), a, b):  # round caps and the join
+        d.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill=FG)
     return img.resize((size, size), Image.LANCZOS)
 
 
@@ -50,7 +64,7 @@ def og_card() -> Image.Image:
     w, h = 1200, 630
     img = Image.new("RGB", (w, h), BG)
     d = ImageDraw.Draw(img)
-    tile = mark(160, fill=(52, 60, 76))
+    tile = mark(160)
     img.paste(tile, (80, 80), tile)
     d.text((80, 300), "Choreless", font=font("bold", 96), fill=FG)
     d.text((80, 420), "Small Windows tools for office chores.", font=font("regular", 44), fill=MUTED)
@@ -59,17 +73,13 @@ def og_card() -> Image.Image:
 
 
 def logo(size: int = 512) -> Image.Image:
-    """Square brand logo: the C mark with the name underneath (About page, structured data)."""
-    img = Image.new("RGB", (size, size), BG)
-    d = ImageDraw.Draw(img)
-    d.text((size / 2, size * 0.42), "C", font=font("bold", int(size * 0.44)), fill=FG, anchor="mm")
-    d.text((size / 2, size * 0.75), "Choreless", font=font("bold", int(size * 0.1)), fill=MUTED, anchor="mm")
-    return img
+    """Square brand logo (About page, structured data, Dodo brand): the mark on a full square."""
+    return mark(size, radius=False).convert("RGB")
 
 
 def main() -> None:
     mark(256).save(STATIC / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
-    mark(180).convert("RGB").save(STATIC / "apple-touch-icon.png")
+    mark(180, radius=False).convert("RGB").save(STATIC / "apple-touch-icon.png")
     og_card().save(STATIC / "img" / "og-default.png", optimize=True)
     logo().save(STATIC / "img" / "choreless-logo-512.png", optimize=True)
     print("wrote favicon.ico, apple-touch-icon.png, img/og-default.png, img/choreless-logo-512.png")
