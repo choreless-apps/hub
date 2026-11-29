@@ -2,3 +2,7 @@ dist/
 __pycache__/
 .wrangler/
 *.pyc
+
+# Notes for the owner and Claude, not for visitors (kept locally)
+CLAUDE.md
+content/articles/_TEMPLATE.md
