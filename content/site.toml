@@ -100,6 +100,7 @@ tool = "Link Migrator scans a whole folder at once, lists every workbook link wi
 
 [[products.problems]]
 id = "find-hidden-links"
+article = "find-external-links-excel"
 question = "How do I find every external link in an Excel workbook?"
 why = "The Workbook Links pane (Edit Links in older versions) shows which workbooks a file depends on, but not where each link is used. References can sit in cell formulas, defined names, shapes and text boxes, chart titles and chart series, and Microsoft's own documentation says: \"There is no automatic way to find all workbook links in a workbook.\""
 manual = "Press Ctrl+F, click Options, type .xl in Find what, set Within to Workbook and Look in to Formulas, and click Find All: every formula that points at another workbook is listed. Then check Formulas > Name Manager for names whose Refers To mentions another file, press Ctrl+G > Special > Objects to step through shapes and text boxes, and click each chart title and chart series to read its formula in the formula bar."
