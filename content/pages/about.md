@@ -39,7 +39,8 @@ are also answered on its help page:
 [Splitmark help](https://splitmark.choreless.workers.dev/help).
 
 Tips and short how-tos are posted on [Facebook](https://www.facebook.com/choreless) and
-[Instagram](https://www.instagram.com/chorelessapps/).
+[Instagram](https://www.instagram.com/chorelessapps/), and step-by-step videos on
+[YouTube](https://www.youtube.com/@chorelessapps).
 
 </div>
 </div>
