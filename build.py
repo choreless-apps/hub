@@ -33,6 +33,7 @@ DIST = ROOT / "dist"
 CFG = tomllib.loads((CONTENT / "site.toml").read_text(encoding="utf-8"))
 SITE = CFG["site"]
 PRODUCTS = {p["key"]: p for p in CFG["products"]}
+SOCIAL = SITE.get("social", [])  # [{name, url}]: the brand's own accounts
 BRAND_KEY = "choreless"  # `product = "choreless"` for articles about the brand itself
 
 MD_EXTENSIONS = ["extra", "sane_lists", "admonition", "smarty", "toc"]
@@ -197,6 +198,8 @@ ORG = {
     "email": SITE["email"],
     "founder": {"@type": "Person", "name": SITE["author"]},
 }
+if SOCIAL:
+    ORG["sameAs"] = [s["url"] for s in SOCIAL]
 
 
 def layout(
@@ -253,6 +256,7 @@ def layout(
         cur = ' aria-current="page"' if key == nav else ""
         return f'<a href="{href}"{cur}>{label}</a>'
 
+    social_footer = "".join(f'<a href="{esc(s["url"])}" rel="me">{esc(s["name"])}</a>' for s in SOCIAL)
     shell = f"""<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <header class="top">
@@ -265,7 +269,7 @@ def layout(
 <footer class="site">
   <div class="foot-row">
     <p>&copy; {dt.date.today().year} {esc(SITE["name"])} &middot; {esc(SITE["author"])}</p>
-    <nav aria-label="Footer"><a href="/#tools">Tools</a><a href="/blog/">Articles</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/feed.xml">Feed</a><a href="mailto:{esc(SITE["email"])}">{esc(SITE["email"])}</a></nav>
+    <nav aria-label="Footer"><a href="/#tools">Tools</a><a href="/blog/">Articles</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/feed.xml">Feed</a>{social_footer}<a href="mailto:{esc(SITE["email"])}">{esc(SITE["email"])}</a></nav>
   </div>
   <p class="fine">Microsoft, Windows, Excel, Word, PowerPoint and SharePoint are trademarks of the Microsoft group of companies. Choreless is not affiliated with Microsoft or Adobe.</p>
 </footer>
@@ -650,6 +654,7 @@ def page_links(articles: list[Article]) -> str:
     tools = "".join(
         f'<a href="/{p["key"]}/">{esc(p["name"])}<small>{esc(p["one_liner"])}</small></a>' for p in PRODUCTS.values()
     )
+    social = "".join(f'<a href="{esc(s["url"])}" rel="me">{esc(s["name"])}</a>' for s in SOCIAL)
     latest_block = f'<h2>Latest articles</h2><div class="stack">{latest}<a href="/blog/">All articles</a></div>' if latest else ""
     body = f"""<main id="main" class="links-page wrap">
   <img class="logo" src="/img/choreless-logo-512.png" alt="Choreless logo" width="84" height="84">
@@ -659,7 +664,7 @@ def page_links(articles: list[Article]) -> str:
   <h2>Tools</h2>
   <div class="stack">{tools}</div>
   <h2>More</h2>
-  <div class="stack"><a href="/">Website</a><a href="/about/">About</a><a href="mailto:{esc(SITE["email"])}">Email us<small>{esc(SITE["email"])}</small></a></div>
+  <div class="stack"><a href="/">Website</a><a href="/about/">About</a>{social}<a href="mailto:{esc(SITE["email"])}">Email us<small>{esc(SITE["email"])}</small></a></div>
 </main>"""
     return layout(
         path="/links/",

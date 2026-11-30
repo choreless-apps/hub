@@ -25,6 +25,15 @@ bing_site_verification = ""
 # where a visit came from.
 ref = "hub"
 
+# The brand's social accounts: footer, /links and the Organization's sameAs in structured data.
+[[site.social]]
+name = "Facebook"
+url = "https://www.facebook.com/choreless"
+
+[[site.social]]
+name = "Instagram"
+url = "https://www.instagram.com/chorelessapps/"
+
 # Order here = order on the home page and /links.
 [[products]]
 key = "link-migrator"          # also the hub URL: /link-migrator/  and the `product` value in articles

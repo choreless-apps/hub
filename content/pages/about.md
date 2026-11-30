@@ -38,6 +38,9 @@ are also answered on its help page:
 [Link Migrator help](https://office-link-migrator.choreless.workers.dev/help.html) and
 [Splitmark help](https://splitmark.choreless.workers.dev/help).
 
+Tips and short how-tos are posted on [Facebook](https://www.facebook.com/choreless) and
+[Instagram](https://www.instagram.com/chorelessapps/).
+
 </div>
 </div>
 
