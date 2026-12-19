@@ -3,7 +3,7 @@
   --bg:#fff; --fg:#1b1f24; --muted:#556; --accent:#1d4ed8; --accent-fg:#fff;
   --card:#f4f6fa; --line:#d8dde6; --mark:#1c2028; --code:#eef1f6;
   --tip-bg:#eef4ff; --tip-line:#9db7f5;
-  --read:42rem;          /* one reading width for every block of running text */
+  --read:none;           /* no forced reading width: text fills whatever space the device gives it */
   --radius:.6rem;
   --brand:#1f63bd;        /* the app icons' blue */
 }
@@ -26,7 +26,7 @@ a:focus-visible, .button:focus-visible, summary:focus-visible { outline:3px soli
 .skip:focus { left:1rem; top:1rem; background:var(--bg); padding:.5rem 1rem; z-index:10; }
 
 /* ---------- Shell */
-.wrap { max-width:96rem; margin:0 auto; padding:0 clamp(1.1rem, 3vw, 2.75rem); }
+.wrap { max-width:none; margin:0 auto; padding:0 clamp(1.1rem, 3vw, 2.75rem); }
 .narrow { max-width:var(--read); }
 header.top { display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;
   padding:1.1rem 0; border-bottom:1px solid var(--line); }
