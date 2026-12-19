@@ -40,7 +40,7 @@ are also answered on its help page:
 
 Tips and short how-tos are posted on [Facebook](https://www.facebook.com/choreless) and
 [Instagram](https://www.instagram.com/chorelessapps/), and step-by-step videos on
-[YouTube](https://www.youtube.com/@assert_true).
+[YouTube](https://www.youtube.com/playlist?list=PLV27WnyOBRXw).
 
 </div>
 </div>
