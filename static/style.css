@@ -15,8 +15,6 @@ h2:hover .headerlink, h3:hover .headerlink, .headerlink:focus { opacity:1; }
 .button.block { display:block; }
 .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:1.1rem 1.25rem; }
 .grid { display:grid; gap:1.25rem; grid-template-columns:repeat(auto-fit, minmax(19rem, 1fr)); margin:1.25rem 0; }
-.frame { display:block; margin:0; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--card); }
-.frame img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:left top; }
 .qlist { list-style:none; padding:0; margin:0; }
 .qlist li { padding:.5rem 0; border-top:1px solid var(--line); line-height:1.4; }
 .qlist li:first-child { border-top:0; padding-top:0; }
@@ -24,22 +22,19 @@ h2:hover .headerlink, h3:hover .headerlink, .headerlink:focus { opacity:1; }
 .qlist a:hover { text-decoration:underline; }
 
 /* ---------- Home */
-.intro { padding:1.5rem 0 .5rem; }
-.intro h1 { font-size:2.6rem; max-width:32rem; }
-.promises { list-style:none; padding:0; margin:1rem 0 0; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1.5rem; }
-.promises li { border-top:2px solid var(--accent); padding-top:.75rem; color:var(--muted); font-size:.95rem; }
-.promises strong { display:block; color:var(--fg); margin-bottom:.15rem; }
-.block > h2:first-child { margin-top:3.5rem; }
-.tool-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1.5rem; }
-.tool-card { display:flex; flex-direction:column; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
-.tool-card .frame { border:0; border-bottom:1px solid var(--line); border-radius:0; }
-.tool-body { display:flex; flex-direction:column; flex:1; padding:1.25rem 1.4rem 1.4rem; }
-.tool-body h3 { font-size:1.4rem; margin:0 0 .35rem; }
-.tool-body h3 a { color:var(--fg); text-decoration:none; }
-.tool-body h3 a:hover { text-decoration:underline; }
-.tool-body > p { margin:.3rem 0; }
-.tool-body .label { margin-top:1.25rem; }
-.tool-body .actions { margin-top:auto; padding-top:1.5rem; }
+.intro { padding:clamp(1.5rem, 4vh, 3.5rem) 0 clamp(2rem, 5vh, 3.5rem); }
+.intro h1 { font-size:clamp(2.2rem, 4.3vw, 4rem); line-height:1.06; letter-spacing:-.03em; margin:0 0 1rem; }
+/* Tools side by side, as many columns as fit; their parts line up across the row */
+.tools { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap:3.5rem clamp(2.5rem, 6vw, 7rem); padding:clamp(2rem, 5vh, 3.5rem) 0 clamp(3rem, 8vh, 5.5rem); border-top:1px solid var(--line); scroll-margin-top:1rem; }
+.tool { display:grid; grid-template-rows:subgrid; grid-row:span 5; gap:0; }
+.tool h2 { margin:0; font-size:1.75rem; letter-spacing:-.02em; }
+.tool h2 a { display:inline-flex; align-items:center; gap:.8rem; color:var(--fg); text-decoration:none; }
+.tool h2 a:hover { text-decoration:underline; }
+.tool p { margin:0; }
+.tool .what { margin-top:1rem; color:var(--muted); font-size:1.1rem; }
+.tool .actions { margin:1.5rem 0 .9rem; }
+.tool .swap { margin-top:1.5rem; }
+.tool .swap p { margin:0 0 .5rem; }
 
 /* Content + sidebar (articles) */
 .with-aside { display:grid; grid-template-columns:minmax(0,1fr) 18rem; gap:3.5rem; align-items:start; margin-top:1rem; }
@@ -54,7 +49,6 @@ figure.shot figcaption { color:var(--muted); font-size:.9rem; margin-top:.4rem; 
 
 /* ---------- App icons */
 .app-icon { display:inline-block; vertical-align:middle; border-radius:22%; }
-.tool-body h3 a { display:inline-flex; align-items:center; gap:.65rem; }
 .product-label { display:flex; align-items:center; gap:.55rem; }
 
 /* ---------- Plain pages (About, Privacy) */
@@ -117,11 +111,8 @@ article img { border:1px solid var(--line); border-radius:var(--radius); }
   .with-aside, .cols { grid-template-columns:minmax(0,1fr); gap:1.5rem; }
   .with-aside.aside-first > .side { order:-1; }
   .side .sticky { position:static; }
-  .tool-grid { grid-template-columns:minmax(0,1fr); }
 }
 @media (max-width:40rem) {
-  .intro h1 { font-size:1.85rem; }
-  .promises { grid-template-columns:1fr; gap:1rem; }
   dl.steps { grid-template-columns:1fr; gap:.15rem; }
   .page-head { align-items:flex-start; gap:.9rem; }
   .page-icon { width:48px; height:48px; border-radius:11px; margin-top:.35rem; }

@@ -3,8 +3,8 @@
 #
 # SEO content per product:
 #   [[products.problems]]  one real problem, phrased the way people search for it. Each renders as a
-#                          section on the product page (anchor #<id>) and is listed on the home page
-#                          and /blog/. Fields: id, question, why, manual, tool, and optionally
+#                          section on the product page (anchor #<id>) and is listed on
+#                          /blog/. Fields: id, question, why, manual, tool, and optionally
 #                          article = "<slug>" once an article covers it in depth.
 #   [[products.faq]]       short questions and answers; also emitted as FAQPage structured data.
 # Every sentence here must be true of the product and of Excel/Acrobat as they are today.
@@ -60,7 +60,6 @@ trial = "Free forever for scanning and previewing changes"
 platform = "Windows 10 and 11, 64-bit. No Office or Python needed."
 category = "UtilitiesApplication"
 image = "/img/link-migrator-scan.png"
-image_alt = "Link Migrator's Scan tab: 48 files scanned, 147 links found, each listed with its file, kind, target, status and whether it can be rewritten."
 og_image = "/img/link-migrator-og.png"
 audience = "IT admins, MSPs and finance teams moving a file server or moving shares to SharePoint."
 trademark = "Link Migrator is not affiliated with Microsoft. Microsoft, Excel, Word, PowerPoint and SharePoint are trademarks of the Microsoft group of companies."
@@ -81,7 +80,7 @@ limits = "Legacy .xls, .doc and .ppt files and password-protected files are list
 
 # The before/after panel: the same example as on the product site's first screen. `gone` strikes the text through.
 [products.swap]
-label = "Example: three links before and after Link Migrator"
+label = "Example: links before and after Link Migrator"
 before_title = "Before: links to the old server"
 before = [['\\oldsrv\finance\Rates.xlsx', "not found"], ['S:\Finance\Chart.xlsx', "not found"], ['\\oldsrv\templates\Letter.dotx', "not found"]]
 gone = true
@@ -166,7 +165,6 @@ trial = "Free trial with every feature, up to 10 files per run"
 platform = "Windows 10 (1809 or later) and 11, 64-bit. No administrator rights needed."
 category = "BusinessApplication"
 image = "/img/splitmark-review.png"
-image_alt = "Splitmark's Review step: 20 invoices found in one PDF, each with its pages, a thumbnail, its new file name such as INV-10001_Birch Foods 2, the values read and an OK status."
 og_image = "/img/splitmark-og.png"
 audience = "Bookkeepers, accounts and payroll teams, and small businesses that get one big PDF from their billing, bank or payroll system."
 trademark = ""

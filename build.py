@@ -332,17 +332,13 @@ def try_button(p: dict, cls: str = "button") -> str:
 
 
 def tool_card(p: dict) -> str:
-    qs = question_list(p)
-    solves = f'<p class="label">Problems it solves</p>{qs}' if qs else ""
-    return f"""<article class="tool-card">
-  <a class="frame" href="/{p["key"]}/" tabindex="-1"><img src="{p["image"]}" alt="{esc(p["image_alt"])}" loading="lazy" width="1280" height="800"></a>
-  <div class="tool-body">
-    <h3><a href="/{p["key"]}/"><img class="app-icon" src="{p["icon"]}" alt="" width="36" height="36">{esc(p["name"])}</a></h3>
-    <p>{esc(p["one_liner"])}</p>
-    <p class="note">{esc(p["price_text"])}</p>
-    {solves}
-    <p class="actions"><a class="button" href="/{p["key"]}/">About {esc(p["name"])}</a>{try_button(p, "button secondary")}</p>
-  </div>
+    """A tool on the home page: what it does, get it, buy it. The short example sits below the buttons."""
+    return f"""<article class="tool" data-product="{p["key"]}">
+  <h2><a href="/{p["key"]}/"><img class="app-icon" src="{p["icon"]}" alt="" width="44" height="44">{esc(p["name"])}</a></h2>
+  <p class="what">{esc(p["one_liner"])}</p>
+  <p class="actions"><a class="button" href="{esc(p["store"])}" aria-label="Download free: {esc(p["name"])}">Download free</a><a class="button secondary" href="{esc(with_ref(p["site"] + "#pricing"))}" aria-label="{esc(p["buy_text"])}: {esc(p["name"])}">{esc(p["buy_text"])}</a></p>
+  <p class="fine"><a href="{esc(with_ref(p["site"] + "#how"))}">See how {esc(p["name"])} works</a></p>
+  {swap_panel(p, 4)}
 </article>"""
 
 
@@ -350,30 +346,24 @@ def tool_card(p: dict) -> str:
 
 
 def page_home(articles: list[Article]) -> str:
+    """One job: pick a tool and get it. Problems and questions live on the product pages and /blog/."""
     cards = "\n".join(tool_card(p) for p in PRODUCTS.values())
-    latest = post_list(articles[:6])
-    latest_section = (
-        f'<section class="block"><h2 id="latest">Latest articles</h2>\n{latest}\n<p><a href="/blog/">All articles</a></p></section>' if latest else ""
+    guides = (
+        f'<section class="row"><h2 id="latest">Do it by hand</h2><div>{post_list(articles[:3], show_tag=False)}'
+        '<p class="more"><a href="/blog/">All guides</a></p></div></section>'
+        if articles
+        else ""
     )
     body = f"""<section class="intro">
   <h1>{esc(SITE["tagline"])}</h1>
-  <p class="lead">Each tool does one tedious job properly, on your own PC: fixing broken Office links after a file server move, or splitting a combined PDF into separate, named files.</p>
+  <p class="lead">One tedious job each, done on your own PC. Free to try, and nothing is uploaded.</p>
 </section>
 
-<ul class="promises">
-  <li><strong>Your files stay on your PC</strong>No uploads. The only internet connection is the licence check.</li>
-  <li><strong>Originals are left alone</strong>Results are written as new files. Nothing is replaced without asking.</li>
-  <li><strong>Try free, pay once</strong>Try every tool on your own files before buying a one-time licence.</li>
-</ul>
-
-<section class="block">
-<h2 id="tools">Tools</h2>
-<div class="tool-grid">
+<section class="tools" id="tools" aria-label="Tools">
 {cards}
-</div>
 </section>
 
-{latest_section}
+{guides}
 """
     website = {"@type": "WebSite", "@id": url("/#site"), "name": SITE["name"], "url": url("/"), "publisher": {"@id": url("/#org")}}
     return layout(
@@ -403,12 +393,15 @@ def problem_section(p: dict, pr: dict, articles_by_slug: dict[str, Article]) -> 
     )
 
 
-def swap_panel(p: dict) -> str:
-    """The before/after panel from the product site's first screen (styles: static/brand.css)."""
+def swap_panel(p: dict, lines: int | None = None) -> str:
+    """The before/after panel from the product site's first screen (styles: static/brand.css).
+    With `lines`, a shorter version with that many example lines, at most two of them "before"."""
     s = p["swap"]
+    n_before = 2 if lines else None
+    n_after = lines - len(s["before"][:2]) if lines else None
     tag = "del" if s.get("gone") else "span"
-    before = "".join(f"<li><{tag}>{esc(x)}</{tag}><span>{esc(note)}</span></li>" for x, note in s["before"])
-    after = "".join(f"<li><span>{esc(x)}</span><span>{esc(note)}</span></li>" for x, note in s["after"])
+    before = "".join(f"<li><{tag}>{esc(x)}</{tag}><span>{esc(note)}</span></li>" for x, note in s["before"][:n_before])
+    after = "".join(f"<li><span>{esc(x)}</span><span>{esc(note)}</span></li>" for x, note in s["after"][:n_after])
     return f"""<figure class="swap" aria-label="{esc(s["label"])}">
     <div class="before"><p>{esc(s["before_title"])}</p><ul>{before}</ul></div>
     <div class="after"><p>{esc(s["after_title"])}</p><ul>{after}</ul></div>
