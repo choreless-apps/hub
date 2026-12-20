@@ -320,12 +320,6 @@ def problem_link(p: dict, pr: dict) -> str:
     return f'<a href="/{p["key"]}/#{pr["id"]}">{esc(pr["question"])}</a>'
 
 
-def question_list(p: dict) -> str:
-    """The product's problems as a plain list of links to their sections on the product page."""
-    items = "".join(f"<li>{problem_link(p, pr)}</li>" for pr in p.get("problems", []))
-    return f'<ul class="qlist">{items}</ul>' if items else ""
-
-
 def try_button(p: dict, cls: str = "button") -> str:
     """The one call to action that leads to a product's own site. Same label everywhere."""
     return f'<a class="{cls}" href="{esc(with_ref(p["site"]))}">Try {esc(p["name"])} free</a>'
@@ -581,38 +575,38 @@ def page_article(a: Article, articles: list[Article]) -> str:
     )
 
 
+def reading_list(p: dict, articles: list[Article]) -> str:
+    """Everything to read about one product, one line each: its articles, then the quick answers on its page
+    that no article covers yet."""
+    covered = {a.slug for a in articles}
+    rows = [
+        f'<li><a href="{a.path}">{esc(a.title)}</a><span>Guide, {reading_minutes(a.body_md)} min{" (draft)" if a.unpublished else ""}</span></li>'
+        for a in articles
+    ]
+    rows += [f"<li>{problem_link(p, pr)}<span>Quick answer</span></li>" for pr in p.get("problems", []) if pr.get("article") not in covered]
+    return f'<ul class="reads">{"".join(rows)}</ul>'
+
+
 def page_blog(articles: list[Article]) -> str:
-    sections = []
-    for key, p in PRODUCTS.items():
-        items = [a for a in articles if a.product == key]
-        if items:
-            sections.append(
-                f'<h2 id="{key}">{esc(p["name"])}</h2><p class="note">{esc(p["one_liner"])} <a href="/{key}/">About the tool</a></p>'
-                + post_list(items, show_tag=False)
-            )
+    """One section per product: what there is to read on the right, the tool itself on the left."""
+    sections = "".join(
+        f"""<section class="row" aria-labelledby="{key}">
+  <div><h2 id="{key}"><a href="/{key}/">{esc(p["name"])}</a></h2><p>Does it for you, on your PC.</p>
+  <p><a class="button small" href="{esc(p["store"])}" aria-label="Download free: {esc(p["name"])}">Download free</a></p></div>
+  {reading_list(p, [a for a in articles if a.product == key])}
+</section>
+"""
+        for key, p in PRODUCTS.items()
+    )
     brand = [a for a in articles if a.product == BRAND_KEY]
     if brand:
-        sections.append(f'<h2 id="choreless">About {esc(SITE["name"])}</h2>{post_list(brand, show_tag=False)}')
-    answers = "".join(
-        f'<div class="card"><p class="label">{esc(p["name"])}</p>{question_list(p)}</div>' for p in PRODUCTS.values()
-    )
-    if sections:
-        answers_block = f'<h2 id="quick-answers">Quick answers</h2><div class="grid">{answers}</div>'
-    else:
-        answers_block = (
-            '<p>Full step-by-step guides are on the way. Until then, these quick answers explain why each problem happens and how to fix it by hand.</p>'
-            f'<div class="grid">{answers}</div>'
-        )
-    crumbs, crumb_data = breadcrumbs([("Home", "/"), ("Articles", "/blog/")])
-    body = f"""{crumbs}
-<div class="narrow">
-<h1>Articles</h1>
-<p class="lead">How to fix broken Excel, Word and PowerPoint links after a file server move, split a combined PDF into separate named files, and similar chores. Each guide shows the manual way first.</p>
-</div>
-{"".join(sections)}
-{answers_block}
-<p class="note">New articles also appear in the <a href="/feed.xml">feed</a>.</p>
-"""
+        sections += f'<section class="row"><h2 id="choreless">{esc(SITE["name"])}</h2>{reading_list({}, brand)}</section>'
+    _, crumb_data = breadcrumbs([("Home", "/"), ("Articles", "/blog/")])
+    body = f"""<section class="intro">
+  <h1>Articles</h1>
+  <p class="lead">How to do it by hand, step by step, with what you already have.</p>
+</section>
+{sections}"""
     return layout(
         path="/blog/",
         title="Articles: fix broken Excel links, split PDFs into named files",
@@ -652,16 +646,6 @@ def page_links(articles: list[Article]) -> str:
     )
 
 
-def tool_tiles() -> str:
-    """`<!-- tools -->` in a Markdown page: one tile per product, with its app icon."""
-    tiles = "".join(
-        f'<a class="tile" href="/{p["key"]}/"><img src="{p["icon"]}" alt="" width="48" height="48">'
-        f'<span><strong>{esc(p["name"])}</strong>{esc(p["one_liner"])}</span></a>'
-        for p in PRODUCTS.values()
-    )
-    return f'<div class="tiles">{tiles}</div>'
-
-
 def product_privacy() -> str:
     """`<!-- product-privacy -->` in a Markdown page: each product's own privacy policy."""
     tiles = "".join(
@@ -672,30 +656,31 @@ def product_privacy() -> str:
     return f'<div class="tiles">{tiles}</div>'
 
 
-PLACEHOLDERS = {"<!-- tools -->": tool_tiles, "<!-- product-privacy -->": product_privacy}
+PLACEHOLDERS = {"<!-- product-privacy -->": product_privacy}
 
 
 def page_markdown(src: Path) -> tuple[str, str]:
-    """Plain pages (About, Privacy). Optional header fields: lead, icon, updated."""
+    """Plain pages (About, Privacy). Optional header fields: lead, updated, and intro = true to open like the home
+    page, with a large heading and no breadcrumbs."""
     meta, body = split_front_matter(src)
     path = meta["path"]
     for marker, make in PLACEHOLDERS.items():
         body = body.replace(marker, make())  # raw HTML blocks pass through Markdown unchanged
     content, _ = render_md(body)
     crumbs, crumb_data = breadcrumbs([("Home", "/"), (meta["title"], path)])
-    icon = f'<img class="page-icon" src="{meta["icon"]}" alt="" width="64" height="64">' if meta.get("icon") else ""
     lead = f'<p class="lead">{esc(meta["lead"])}</p>' if meta.get("lead") else ""
     updated = meta.get("updated")
     stamp = f'<p class="note">Last updated <time datetime="{updated.isoformat()}">{nice_date(updated)}</time>.</p>' if updated else ""
+    heading = f"<h1>{esc(meta['title'])}</h1>{lead}{stamp}"
+    if meta.get("intro"):
+        head = f'<div class="page">\n<section class="intro">{heading}</section>'
+    else:
+        head = f'{crumbs}\n<div class="page">\n<header class="page-head"><div>{heading}</div></header>'
     page = layout(
         path=path,
         title=meta["title"],
         description=meta["description"],
-        body=f"""{crumbs}
-<div class="page">
-<header class="page-head">{icon}<div><h1>{esc(meta["title"])}</h1>{lead}{stamp}</div></header>
-{tag_product_links(content)}
-</div>""",
+        body=f"{head}\n{tag_product_links(content)}\n</div>",
         nav=meta.get("nav", ""),
         schema=[ORG, crumb_data],
     )

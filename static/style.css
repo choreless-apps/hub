@@ -14,12 +14,6 @@ hr { border:0; border-top:1px solid var(--line); margin:2rem 0; }
 h2:hover .headerlink, h3:hover .headerlink, .headerlink:focus { opacity:1; }
 .button.block { display:block; }
 .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:1.1rem 1.25rem; }
-.grid { display:grid; gap:1.25rem; grid-template-columns:repeat(auto-fit, minmax(19rem, 1fr)); margin:1.25rem 0; }
-.qlist { list-style:none; padding:0; margin:0; }
-.qlist li { padding:.5rem 0; border-top:1px solid var(--line); line-height:1.4; }
-.qlist li:first-child { border-top:0; padding-top:0; }
-.qlist a { text-decoration:none; }
-.qlist a:hover { text-decoration:underline; }
 
 /* ---------- Home */
 .intro { padding:clamp(1.5rem, 4vh, 3.5rem) 0 clamp(2rem, 5vh, 3.5rem); }
@@ -49,7 +43,6 @@ figure.shot figcaption { color:var(--muted); font-size:.9rem; margin-top:.4rem; 
 
 /* ---------- App icons */
 .app-icon { display:inline-block; vertical-align:middle; border-radius:22%; }
-.product-label { display:flex; align-items:center; gap:.55rem; }
 
 /* ---------- Plain pages (About, Privacy) */
 .page-head .lead { max-width:var(--read); }
@@ -59,7 +52,6 @@ figure.shot figcaption { color:var(--muted); font-size:.9rem; margin-top:.4rem; 
 .page-head h1 { margin:0 0 .25rem; }
 .page-head .lead { margin:.25rem 0 0; }
 .page-head .note { margin:.4rem 0 0; }
-.page-icon { flex:none; width:64px; height:64px; border-radius:14px; }
 .page > ul:not([class]) li { margin:.4rem 0; }
 .principles { list-style:none; padding:0; margin:.5rem 0 1.25rem; display:grid; gap:1rem; grid-template-columns:repeat(auto-fit, minmax(14rem, 1fr)); }
 .principles li { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:.9rem 1.05rem;
@@ -72,7 +64,25 @@ figure.shot figcaption { color:var(--muted); font-size:.9rem; margin-top:.4rem; 
 .tile img { flex:none; border-radius:22%; }
 .tile strong { display:block; color:var(--fg); font-size:1.02rem; margin-bottom:.2rem; }
 
+/* Two columns of short statements (About) */
+.rules { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap:2rem clamp(2rem, 5vw, 5rem); margin:0; }
+.rules dt { font-weight:650; font-size:1.1rem; }
+.rules dd { margin:.25rem 0 0; color:var(--muted); }
+/* Buttons directly under a page's opening lines */
+.actions.lift { margin:calc(-1 * clamp(.5rem, 2vh, 1.5rem)) 0 clamp(2.5rem, 7vh, 4.5rem); }
+
 /* ---------- Article lists */
+/* /blog/: one line per guide or quick answer */
+.reads { list-style:none; margin:0; padding:0; }
+.reads li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.1rem 2rem; padding:1rem 0; border-top:1px solid var(--line); }
+.reads li:last-child { border-bottom:1px solid var(--line); }
+.reads a { color:var(--fg); font-weight:600; text-decoration:none; }
+.reads a:hover { color:var(--accent); text-decoration:underline; }
+.reads span { color:var(--muted); font-size:.92rem; }
+.row h2 a { color:inherit; text-decoration:none; }
+.row h2 a:hover { text-decoration:underline; }
+.row .button.small { margin-top:1.25rem; }
+
 .posts { list-style:none; padding:0; margin:1rem 0; max-width:var(--read); }
 .posts li { padding:1rem 0; border-top:1px solid var(--line); }
 .posts li:first-child { border-top:0; padding-top:.25rem; }
@@ -115,7 +125,6 @@ article img { border:1px solid var(--line); border-radius:var(--radius); }
 @media (max-width:40rem) {
   dl.steps { grid-template-columns:1fr; gap:.15rem; }
   .page-head { align-items:flex-start; gap:.9rem; }
-  .page-icon { width:48px; height:48px; border-radius:11px; margin-top:.35rem; }
   dl.steps dd { margin-bottom:.6rem; }
 }
 
