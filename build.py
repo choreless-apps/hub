@@ -216,13 +216,14 @@ def layout(
     full_title: bool = False,
     extra_head: str = "",
     bare: bool = False,
+    product: str = "",
 ) -> str:
     page_title = title if full_title else f"{title} | {SITE['name']}"
     gsv = SITE.get("google_site_verification", "")
     bsv = SITE.get("bing_site_verification", "")
     head = [
         "<!doctype html>",
-        f'<html lang="{SITE["lang"]}">',
+        f'<html lang="{SITE["lang"]}"' + (f' data-product="{product}"' if product else "") + ">",
         "<head>",
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
@@ -239,6 +240,7 @@ def layout(
         f'<meta property="og:url" content="{esc(url(path))}">',
         f'<meta property="og:image" content="{esc(url(og_image))}">',
         '<meta name="twitter:card" content="summary_large_image">',
+        '<link rel="stylesheet" href="/brand.css">',
         '<link rel="stylesheet" href="/style.css">',
         '<link rel="icon" href="/favicon.ico" sizes="48x48">',
         '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
@@ -384,91 +386,72 @@ def page_home(articles: list[Article]) -> str:
     )
 
 
+def question(heading: str, answer: str, anchor: str = "") -> str:
+    """One question that opens on click. The anchor sits inside the answer, so a link to it opens the question."""
+    at = f' id="{anchor}"' if anchor else ""
+    return f'<details><summary><h3>{esc(heading)}</h3></summary><div class="a"{at}>{answer}</div></details>'
+
+
 def problem_section(p: dict, pr: dict, articles_by_slug: dict[str, Article]) -> str:
-    more = ""
     a = articles_by_slug.get(pr.get("article", ""))
-    if a:
-        more = f'<p class="more"><a href="{a.path}">Read the full guide: {esc(a.title)}</a></p>'
-    return f"""<section class="problem" aria-labelledby="{pr["id"]}">
-<h3 id="{pr["id"]}">{esc(pr["question"])}</h3>
-<dl class="stack">
-  <dt>Why it happens</dt><dd>{esc(pr["why"])}</dd>
-  <dt>Fix it by hand</dt><dd>{esc(pr["manual"])}</dd>
-  <dt>With {esc(p["name"])}</dt><dd>{esc(pr["tool"])}</dd>
-</dl>
-{more}
-</section>"""
+    guide = f'<p><a href="{a.path}">Full guide: {esc(a.title)}</a></p>' if a else ""
+    return question(
+        pr["question"],
+        f"<h4>Why it happens</h4><p>{esc(pr['why'])}</p><h4>Fix it by hand</h4><p>{esc(pr['manual'])}</p>{guide}"
+        f"<h4>With {esc(p['name'])}</h4><p>{esc(pr['tool'])}</p>",
+        pr["id"],
+    )
 
 
-def how_it_works(p: dict) -> str:
-    """The product site's steps as numbered cards, then every step screenshot, large and captioned."""
-    steps = p.get("steps", [])
-    if not steps:
-        return ""
-    cards = "".join(
-        f'<li><span class="num" aria-hidden="true">{i}</span><h3>{esc(s["title"])}</h3><p>{esc(s["text"])}</p></li>'
-        for i, s in enumerate(steps, 1)
-    )
-    shots = "".join(
-        f'<figure><a class="frame" href="{s["image"]}"><img src="{s["image"]}" alt="{esc(s["image_alt"])}" loading="lazy" width="1366" height="768"></a>'
-        f'<figcaption><strong>Step {i}: {esc(s["title"])}</strong></figcaption></figure>'
-        for i, s in enumerate(steps, 1)
-        if s.get("image")
-    )
-    gallery = f'<div class="gallery">{shots}</div>' if shots else ""
-    return f'<h2 id="how">How it works</h2>\n<ol class="how">{cards}</ol>\n{gallery}'
+def swap_panel(p: dict) -> str:
+    """The before/after panel from the product site's first screen (styles: static/brand.css)."""
+    s = p["swap"]
+    tag = "del" if s.get("gone") else "span"
+    before = "".join(f"<li><{tag}>{esc(x)}</{tag}><span>{esc(note)}</span></li>" for x, note in s["before"])
+    after = "".join(f"<li><span>{esc(x)}</span><span>{esc(note)}</span></li>" for x, note in s["after"])
+    return f"""<figure class="swap" aria-label="{esc(s["label"])}">
+    <div class="before"><p>{esc(s["before_title"])}</p><ul>{before}</ul></div>
+    <div class="after"><p>{esc(s["after_title"])}</p><ul>{after}</ul></div>
+  </figure>"""
 
 
 def page_product(p: dict, articles: list[Article]) -> str:
+    """The hub's page for people who arrive with a problem: the fixes by hand, and the way to the product site
+    for how it works, prices and help."""
     related = [a for a in articles if a.product == p["key"]]
     by_slug = {a.slug: a for a in articles}
-    problems = p.get("problems", [])
     faq = p.get("faq", [])
     crumbs, crumb_data = breadcrumbs([("Home", "/"), ("Tools", "/#tools"), (p["name"], f"/{p['key']}/")])
+    problem_html = "\n".join(problem_section(p, pr, by_slug) for pr in p.get("problems", []))
     features = "".join(f"<li>{esc(f)}</li>" for f in p["features"])
-    problem_html = "\n".join(problem_section(p, pr, by_slug) for pr in problems)
-    faq_html = "".join(f"<div><dt>{esc(f['q'])}</dt><dd>{esc(f['a'])}</dd></div>" for f in faq)
-    guides = f'<h2 id="articles">Articles</h2>\n{post_list(related, show_tag=False)}' if related else ""
-    trademark = f'<p class="fine">{esc(p["trademark"])}</p>' if p.get("trademark") else ""
-    get_links = [f'<a href="{esc(p["download"])}">Download</a>']
-    if p.get("store"):
-        get_links.append(f'<a href="{esc(p["store"])}">Microsoft Store</a>')
-    get_links.append(f'<a href="{esc(with_ref(p["help"]))}">Help and FAQ</a>')
+    faq_html = question(f"What does {p['name']} do?", f"<ul>{features}</ul><p>{esc(p['limits'])}</p>") + "\n".join(
+        question(f["q"], f"<p>{esc(f['a'])}</p>") for f in faq
+    )
+    guides = (
+        f'<section class="row"><h2 id="articles">Articles</h2><div>{post_list(related, show_tag=False)}</div></section>' if related else ""
+    )
     body = f"""{crumbs}
 <section class="hero">
   <div>
-    <p class="label">{esc(p["full_name"])}</p>
     <h1>{esc(p["seo_title"])}</h1>
-    <p class="lead">{esc(" ".join(p["problem"].split()))}</p>
-    <p class="actions">{try_button(p)}<a class="button secondary" href="{esc(p["download"])}">Download</a></p>
+    <p class="lead">{esc(p["lead"])}</p>
+    <p class="actions"><a class="button" href="{esc(p["store"])}">Download free</a><a class="button secondary" href="{esc(with_ref(p["site"] + "#pricing"))}">{esc(p["buy_text"])}</a></p>
+    <p class="fine">{esc(p["platform"])} <a href="{esc(with_ref(p["site"] + "#how"))}">See how it works</a></p>
   </div>
-  <div class="brand-panel"><img src="{p["icon"]}" alt="{esc(p["name"])} logo" width="168" height="168"><span class="bp-name">{esc(p["name"])}</span><span class="bp-by">by {esc(SITE["name"])}</span></div>
+  {swap_panel(p)}
 </section>
 
-<section class="facts-bar" aria-label="At a glance">
-  <dl>
-    <div><dt>Price</dt><dd>{esc(p["price_text"])}</dd></div>
-    <div><dt>Try it</dt><dd>{esc(p["trial"])}.</dd></div>
-    <div><dt>Runs on</dt><dd>{esc(p["platform"])}</dd></div>
-    <div><dt>Made for</dt><dd>{esc(p["audience"])}</dd></div>
-  </dl>
-  <div class="facts-cta">{try_button(p, "button block")}<p class="get">{" &middot; ".join(get_links)}</p></div>
+<section class="row" aria-labelledby="problems">
+  <div><h2 id="problems">Fix it by hand</h2><p>Each answer shows the manual way first.</p></div>
+  <div class="qa">{problem_html}</div>
 </section>
 
-{how_it_works(p)}
-
-{f'<h2 id="problems">Common problems and how to fix them</h2><div class="problem-grid">{problem_html}</div>' if problems else ""}
-
-<div class="split">
-<section>
-<h2 id="features">What {esc(p["name"])} does</h2>
-<ul class="ticks">{features}</ul>
-<p class="note"><strong>Limits.</strong> {esc(p["limits"])}</p>
+<section class="row" aria-labelledby="faq">
+  <h2 id="faq">About {esc(p["name"])}</h2>
+  <div class="qa">{faq_html}
+  <p class="more"><a href="{esc(with_ref(p["help"]))}">All help</a></p></div>
 </section>
-{f'<section><h2 id="faq">Questions</h2><dl class="faq">{faq_html}</dl></section>' if faq else ""}
-</div>
 {guides}
-{trademark}
 """
     app = {
         "@type": "SoftwareApplication",
@@ -502,6 +485,7 @@ def page_product(p: dict, articles: list[Article]) -> str:
         nav="tools",
         og_image=p.get("og_image", "/img/og-default.png"),
         schema=schema,
+        product=p["key"],
     )
 
 

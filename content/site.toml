@@ -48,6 +48,8 @@ seo_title = "Fix broken Excel, Word and PowerPoint links after a server move"
 seo_description = "Moved a file server or migrated to SharePoint? Find every broken link in Excel, Word and PowerPoint files, see why it broke, and fix them all in one pass. Scanning is free."
 site = "https://office-link-migrator.choreless.workers.dev/"
 help = "https://office-link-migrator.choreless.workers.dev/help"
+lead = "The steps to do it by hand are below. Link Migrator does whole folders at once, and your files stay on your PC."
+buy_text = "Buy from $49"        # second button; leads to the price section of the product site
 privacy = "https://office-link-migrator.choreless.workers.dev/privacy"
 icon = "/img/link-migrator-icon.svg"   # the app icon, copied from the product site's favicon.svg
 download = "https://github.com/choreless-apps/office-link-migrator-releases/releases/latest"
@@ -77,23 +79,14 @@ features = [
 ]
 limits = "Legacy .xls, .doc and .ppt files and password-protected files are listed as skipped and left alone."
 
-# How it works: the steps from the product site's own "How it works" section. `image` is optional;
-# every step with an image is shown as a captioned screenshot below the steps.
-[[products.steps]]
-title = "Scan (free)"
-text = "Point it at a folder. Get a report of every external link in every file: where it lives, what it points to, and whether the target exists."
-image = "/img/link-migrator-scan.png"
-image_alt = "Link Migrator's Scan tab: 48 files scanned, 147 links found, each listed with its file, kind, target, status and whether it can be rewritten."
-
-[[products.steps]]
-title = "Map"
-text = "Enter one table: old location to new location. UNC paths, mapped drives and SharePoint addresses all work. Preview the exact change count per rule and per file."
-image = "/img/link-migrator-map.png"
-image_alt = "The Map tab: six rules from old to new prefixes, such as \\\\oldsrv\\finance to \\\\newsrv\\fin, and a preview of 120 planned changes listed per rule and per file."
-
-[[products.steps]]
-title = "Apply"
-text = "Corrected copies are written to a separate folder and each one is verified. Swap them in when you are happy."
+# The before/after panel: the same example as on the product site's first screen. `gone` strikes the text through.
+[products.swap]
+label = "Example: three links before and after Link Migrator"
+before_title = "Before: links to the old server"
+before = [['\\oldsrv\finance\Rates.xlsx', "not found"], ['S:\Finance\Chart.xlsx', "not found"], ['\\oldsrv\templates\Letter.dotx', "not found"]]
+gone = true
+after_title = "After: the same links, working"
+after = [['\\newsrv\fin\Rates.xlsx', "in Budget.xlsx"], ['\\newsrv\fin\Chart.xlsx', "in Board pack.pptx"], ['\\newsrv\templates\Letter.dotx', "in Offer.docx"]]
 
 [[products.problems]]
 id = "cant-update-links"
@@ -161,6 +154,8 @@ seo_title = "Split a PDF into separate invoices, named from their own text"
 seo_description = "Split one combined PDF of invoices, statements or payslips into one file per document, each named from its invoice number or customer. Works offline on Windows. Free trial."
 site = "https://splitmark.choreless.workers.dev/"
 help = "https://splitmark.choreless.workers.dev/help"
+lead = "The steps to do it by hand are below. Splitmark does the whole batch at once, and your files stay on your PC."
+buy_text = "Buy for $49"
 privacy = "https://splitmark.choreless.workers.dev/privacy"
 icon = "/img/splitmark-icon.svg"
 download = "https://github.com/choreless-apps/splitmark-releases/releases/latest"
@@ -190,29 +185,12 @@ features = [
 ]
 limits = "It reads the text layer of a PDF. Scanned pages (pictures of text) are not supported yet, and the app says so when it meets one."
 
-[[products.steps]]
-title = "Choose your PDF"
-text = "Drag it in. Documents with links, bookmarks or forms are fine."
-image = "/img/splitmark-import.png"
-image_alt = "Splitmark's Import step with multi_page_invoices.pdf chosen and ready: 11 pages."
-
-[[products.steps]]
-title = "Show it what to read"
-text = "Type the label before a value (for example \"Invoice No:\"), give a pattern, or draw a box around the number on a sample page. You see the value it finds, live."
-image = "/img/splitmark-fields.png"
-image_alt = "Splitmark's Fields step: a new document starts when the invoice value changes, the invoice number is read after \"Invoice No:\" and the customer after \"Customer:\", and files are named {invoice}_{customer}. Found 4 documents in 11 pages."
-
-[[products.steps]]
-title = "Check the result"
-text = "A list shows every file with its pages, a thumbnail and its name. Problems such as a missing number or two files with the same name are marked in red. Merge, split, skip or rename with a click."
-image = "/img/splitmark-review-wide.png"
-image_alt = "Splitmark's Review step: documents found in one PDF, each with its pages, a thumbnail, its new file name such as INV-10001_Birch Foods 2, the values read and an OK status."
-
-[[products.steps]]
-title = "Save"
-text = "One PDF per document goes into a folder you choose, with a CSV log and a manifest of what was written."
-image = "/img/splitmark-export.png"
-image_alt = "Splitmark's Export step after Split and save: 4 files saved, 0 not saved."
+[products.swap]
+label = "Example: one PDF before, separate named files after"
+before_title = "Before: everything in one file"
+before = [["all-invoices.pdf", "39 pages"]]
+after_title = "After: one file per invoice"
+after = [["INV-10000_Acme Ltd 1.pdf", "1 page"], ["INV-10001_Birch Foods 2.pdf", "2 pages"], ["INV-10002_Cobalt Labs 3.pdf", "3 pages"], ["INV-10003_Delta Freight 4.pdf", "1 page"], ["and 16 more", "32 pages"]]
 
 [[products.problems]]
 id = "split-pdf-into-invoices"
