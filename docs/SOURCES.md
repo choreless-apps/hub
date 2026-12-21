@@ -35,3 +35,18 @@ Each item lists the problem `id` in `content/site.toml`.
 | PowerPoint: File > Info > Related Documents > Edit Links to Files; Change Source; Update now | [Update or remove a broken link](https://support.microsoft.com/en-us/powerpoint/update-or-remove-a-broken-link-to-an-external-file) | Confirmed |
 
 Left out because no vendor page confirmed it: the Word menu path for linked objects (Edit Links to Files in Word), whether Excel keeps cached values when a source is missing, the exact Excel warning wording for a missing source (the "can't update some of the links" text is from the Microsoft Q&A already listed above), `winver`, `Get-SmbOpenFile`, ESU prices, and any ESU route other than Azure Arc.
+
+## split-pdf-into-separate-invoices (article, checked 2026-12-21)
+
+| Claim | Source | Status |
+| --- | --- | --- |
+| PDFsam Basic: free, open source, AGPL, no watermarks, no size limit, runs locally (no upload, no internet), Windows/macOS/Linux; tools: merge, split, mix, rotate, extract pages, insert pages | [PDFsam Basic](https://pdfsam.org/pdfsam-basic/) | Confirmed (page read) |
+| PDFsam split: split at every page, even/odd pages, custom list of page numbers, or every "n" pages; by size; by bookmarks; output name placeholders such as [FILENUMBER] | [PDFsam: Split PDF](https://pdfsam.org/pdf-split/) | Confirmed. The page doesn't say whether a listed number is where a file ends or begins, so the article doesn't say either |
+| PDFsam Visual: splits when text in a chosen area changes; [TEXT] names files; paid (subscription per user per year, or perpetual); 14-day trial | [Split by text](https://pdfsam.org/split-by-content/), [Download and prices](https://pdfsam.org/download-pdfsam-visual/) | Confirmed. Prices not stated in the page text I could read, so the article gives none |
+| Acrobat: All tools > Organize pages > Split by pages, size, top-level bookmarks | [Adobe: Split PDFs](https://helpx.adobe.com/acrobat/desktop/edit-documents/organize-pages/split-pdfs.html) | Search snippet only (Adobe refuses automated fetches) |
+| Acrobat Extract pages: select thumbnails (Shift for a run, Ctrl for separate pages), Extract pages; options "Delete pages after extracting" and "Extract pages as separate files"; unticked keeps original; author's security settings can block extraction | [Adobe: Extract pages](https://helpx.adobe.com/acrobat/desktop/edit-documents/organize-pages/extract-pages.html) | Search snippet only. Menu wording may differ by Acrobat version |
+| Microsoft Print to PDF: Ctrl+P, printer "Microsoft Print to PDF", Print, save dialog | [Microsoft Q&A: Cannot Print to PDF from Edge](https://learn.microsoft.com/en-us/answers/questions/6019407/cannot-print-to-pdf-from-edge-browser) | Community answer (search snippet), no support.microsoft.com article found |
+| Browser "Save as PDF" in the print dialog (Edge) | [Microsoft Q&A: Edge Print to PDF](https://learn.microsoft.com/en-us/answers/questions/882783/edge-print-pdf-disable-the-save-as-pdf) | Community answer (snippet) |
+| Scanned PDF test (Ctrl+F) and OCR (All tools > Scan & OCR) | See split-pdf-into-invoices / scanned-pdf-wont-split-by-text above | Confirmed |
+
+Left out or NOT confirmed by a vendor page: the **Pages / page range field** in the Windows and Chrome/Edge print dialogs (only third-party guides, e.g. Avery, and Microsoft Q&A snippets; Google's "Print from Chrome" page doesn't mention it); that printing to PDF drops bookmarks and form fields and enlarges files (my general knowledge, hedged in the text with "usually" and "may"); whether Acrobat Standard has Split and Extract; any PDFsam Visual price; Edge 154 "Microsoft Print to PDF" known issue (seen in a snippet only, not used).
