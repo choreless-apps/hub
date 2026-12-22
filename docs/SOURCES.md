@@ -81,3 +81,20 @@ Error text, Workbook Links, Change source, Edit Links and hidden-link checks als
 | Name Manager can edit names; Refers to box | [Define and use names](https://support.microsoft.com/en-us/office/use-the-name-manager-in-excel-4d0f13ac-53b7-422e-afd2-abd7ff379c64), [Create workbook links](https://support.microsoft.com/en-us/excel/create-workbook-links) | Confirmed in part. Try by hand |
 
 Not confirmed: desktop Excel's Change source picking a SharePoint file (the vendor page that shows it covers Excel for the web after Google migrations); what path a synced library folder gives; whether Microsoft's migration tools rewrite links (left out).
+
+## name-split-pdf-files-from-invoice-number (article, checked 2026-12-22)
+
+PDFsam Visual, OCR and Print to PDF / Extract pages claims use the rows above.
+
+| Claim | Source | Status |
+| --- | --- | --- |
+| Reserved characters < > : " / \ \| ? *; no trailing space or period; reserved names CON, PRN, AUX, NUL, COM1, LPT1 (also with an extension); MAX_PATH 260 unless enabled otherwise | [Microsoft: Naming files, paths and namespaces](https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file) | Confirmed |
+| F2 renames the selected item in File Explorer | [Microsoft: Keyboard shortcuts in Windows](https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec) | Confirmed |
+| PDFsam Basic [BOOKMARK_NAME] placeholder, only when splitting by bookmarks | [PDFsam: customize output file names](https://pdfsam.org/customize-file-names/) | Confirmed |
+
+Not tested or left out: the Excel TEXT/concatenation formula (not run in Excel); View > Show > File name extensions (as in the find-external-links article); Tab to move to the next file while renaming; Copy as path.
+| PowerShell 5.1: Get-ChildItem -File; Sort-Object by script block; Select-Object @{n;e}; Export-Csv -NoTypeInformation -Encoding UTF8 -NoClobber (overwrites by default) | [Get-ChildItem](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem?view=powershell-5.1), [Sort-Object](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/sort-object?view=powershell-5.1), [Select-Object](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/select-object?view=powershell-5.1), [Export-Csv](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-5.1) | Confirmed in docs, **script not run** |
+| Import-Csv -Encoding UTF8, -Delimiter; Rename-Item -LiteralPath, -NewName, -WhatIf, cannot replace an existing item | [Import-Csv](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/import-csv?view=powershell-5.1), [Rename-Item](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/rename-item?view=powershell-5.1) | Confirmed in docs, **script not run** |
+| Commands typed or pasted are allowed where script files are not | [about_Execution_Policies](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies) | Confirmed |
+| Excel can save as CSV UTF-8 (Comma delimited) | [Microsoft: Create or edit .csv files](https://support.microsoft.com/en-us/outlook/create-or-edit-csv-files-to-import-into-outlook) | Search summary only |
+
