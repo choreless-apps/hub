@@ -50,3 +50,17 @@ Left out because no vendor page confirmed it: the Word menu path for linked obje
 | Scanned PDF test (Ctrl+F) and OCR (All tools > Scan & OCR) | See split-pdf-into-invoices / scanned-pdf-wont-split-by-text above | Confirmed |
 
 Left out or NOT confirmed by a vendor page: the **Pages / page range field** in the Windows and Chrome/Edge print dialogs (only third-party guides, e.g. Avery, and Microsoft Q&A snippets; Google's "Print from Chrome" page doesn't mention it); that printing to PDF drops bookmarks and form fields and enlarges files (my general knowledge, hedged in the text with "usually" and "may"); whether Acrobat Standard has Split and Extract; any PDFsam Visual price; Edge 154 "Microsoft Print to PDF" known issue (seen in a snippet only, not used).
+
+## file-server-migration-checklist-office-files (article, checked 2026-12-22)
+
+Steps shared with the Windows Server 2016 article (Get-SmbShare, netdom alias, CNAME failure, DFS root consolidation, PowerPoint Edit Links to Files) and with the rows above are sourced there.
+
+| Claim | Source | Status |
+| --- | --- | --- |
+| Excel creates relative workbook links whenever possible; they survive only if the workbooks stay in the same location relative to each other; different drives store the absolute path; a source opened over a mapped drive is linked by drive letter | [Microsoft: Description of workbook link management and storage](https://support.microsoft.com/en-us/kb/328440) | Confirmed |
+| Office hyperlinks use the UNC path even when they display the mapped drive | [Microsoft: Network mapped drive hyperlinks](https://learn.microsoft.com/troubleshoot/microsoft-365-apps/excel/network-mapped-drive-hyperlinks-unc) | Confirmed |
+| Excel: right-click > Edit Link (or Edit Hyperlink); HYPERLINK() formulas are edited in the formula | [Microsoft: Work with links in Excel](https://support.microsoft.com/en-us/Excel/work-with-links-in-excel) | Confirmed |
+| Word: right-click a linked object > Linked Object > Links | [Microsoft: Link or embed a PowerPoint slide in Word](https://support.microsoft.com/en-US/PowerPoint/link-or-embed-a-powerpoint-slide-in-a-word-document) | Confirmed |
+| Word LINK field holds the source file path, written with double backslashes; Alt+F9 shows the code | [Microsoft: Link field](https://support.microsoft.com/en-us/word/field-codes-link-field) | Confirmed. Editing the path then pressing F9 to repoint is our reading; the page doesn't say it. Try by hand |
+
+Left out, no vendor page found: Word's File > Info > Edit Links to Files and its Change Source button (also used in `content/site.toml` sharepoint-migration-links).
