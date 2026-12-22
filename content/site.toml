@@ -89,6 +89,7 @@ after = [['\\newsrv\fin\Rates.xlsx', "in Budget.xlsx"], ['\\newsrv\fin\Chart.xls
 
 [[products.problems]]
 id = "cant-update-links"
+article = "excel-cant-update-links-after-moving-files"
 question = "Excel says \"We can't update some of the links in your workbook right now\""
 why = "An Excel workbook link stores the full path of the source workbook, such as \\\\oldsrv\\finance\\Rates.xlsx or S:\\Finance\\Rates.xlsx. When that server is retired or the share moves, the stored path points at nothing, so Excel can't refresh the values and shows the warning every time the file opens."
 manual = "Open the workbook and go to Data > Queries and Connections > Workbook Links (older versions of Excel have Data > Edit Links in the same place). Next to the old source, choose More Commands (...) > Change source and pick the file in its new location. Changing the source repoints every formula, defined name and chart series that uses it. Repeat for every workbook that links to the moved files."

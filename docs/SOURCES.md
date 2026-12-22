@@ -64,3 +64,20 @@ Steps shared with the Windows Server 2016 article (Get-SmbShare, netdom alias, C
 | Word LINK field holds the source file path, written with double backslashes; Alt+F9 shows the code | [Microsoft: Link field](https://support.microsoft.com/en-us/word/field-codes-link-field) | Confirmed. Editing the path then pressing F9 to repoint is our reading; the page doesn't say it. Try by hand |
 
 Left out, no vendor page found: Word's File > Info > Edit Links to Files and its Change Source button (also used in `content/site.toml` sharepoint-migration-links).
+
+## excel-cant-update-links-after-moving-files (article, checked 2026-12-22)
+
+Error text, Workbook Links, Change source, Edit Links and hidden-link checks also use the rows above.
+
+| Claim | Source | Status |
+| --- | --- | --- |
+| Refresh all; Break links per source; breaking converts formulas to current values, can't be undone in desktop Excel; Don't Update keeps current data; a source you aren't connected to can't update | [Manage workbook links](https://support.microsoft.com/en-us/excel/manage-workbook-links) | Confirmed |
+| Edit Links can be restored through Customize the Ribbon; Change Source, Break Link, Check Status (shows OK) | [Manage workbook links](https://support.microsoft.com/en-us/excel/manage-workbook-links) | Confirmed |
+| Relative vs full path storage; mapped drive links keep the drive letter; https address as an absolute path | [Workbook link management and storage](https://support.microsoft.com/en-us/kb/328440) | Confirmed. "A moved drive letter keeps working if it leads to the same folders" is our reading |
+| SharePoint link formula contains the full https address | [Create workbook links](https://support.microsoft.com/en-us/excel/create-workbook-links) | Confirmed (OneDrive example) |
+| Excel for the web: Trust workbook links; no refresh across tenants or geographies | [Manage workbook links](https://support.microsoft.com/en-us/excel/manage-workbook-links) | Confirmed |
+| Select Data > series > Edit > Series values | [Rename a data series](https://support.microsoft.com/en-us/topic/9b52c40f-b49c-46c9-803e-c38888eb350a) | Confirmed |
+| Chart title or text box linked to a cell: type = in the formula bar, select cell, Enter | [Link a chart title, label, or text box](https://support.microsoft.com/en-us/topic/efc8173a-2a8a-423b-b4e2-b10c62fca6f5) | Confirmed for linking. Re-pointing an existing link this way is our reading. Try by hand |
+| Name Manager can edit names; Refers to box | [Define and use names](https://support.microsoft.com/en-us/office/use-the-name-manager-in-excel-4d0f13ac-53b7-422e-afd2-abd7ff379c64), [Create workbook links](https://support.microsoft.com/en-us/excel/create-workbook-links) | Confirmed in part. Try by hand |
+
+Not confirmed: desktop Excel's Change source picking a SharePoint file (the vendor page that shows it covers Excel for the web after Google migrations); what path a synced library folder gives; whether Microsoft's migration tools rewrite links (left out).
