@@ -244,7 +244,7 @@ a = "Not yet: today's download splits between pages. Version 1.0.2, which is com
 
 [[products.faq]]
 q = "What else is coming in version 1.0.2?"
-a = "Better reading of labels in more page layouts, a warning when a page may have landed in the wrong file, and a clear message for password-protected PDFs. These are not in the download yet."
+a = "Better reading of labels in more page layouts, a choice of which one to use when a page prints a label twice, a warning when a page may have landed in the wrong file, and a clear message for password-protected PDFs. These are not in the download yet."
 
 [[products.faq]]
 q = "Does it work with scanned PDFs?"
