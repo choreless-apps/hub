@@ -239,6 +239,14 @@ q = "What does the free trial include?"
 a = "Every feature, with up to 10 files saved per run."
 
 [[products.faq]]
+q = "Can it split a page that has two or three documents on it?"
+a = "Not yet: today's download splits between pages. Version 1.0.2, which is coming, will cut such pages into separate files, in equal parts, above a heading, or where you click. Cuts run across the page."
+
+[[products.faq]]
+q = "What else is coming in version 1.0.2?"
+a = "Better reading of labels in more page layouts, a warning when a page may have landed in the wrong file, and a clear message for password-protected PDFs. These are not in the download yet."
+
+[[products.faq]]
 q = "Does it work with scanned PDFs?"
 a = "Not yet. It reads the text layer of a PDF, so scanned pages need OCR first. The app tells you when it meets a page without text."
 
