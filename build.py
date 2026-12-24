@@ -625,12 +625,16 @@ def page_links(articles: list[Article]) -> str:
     tools = "".join(
         f'<a href="/{p["key"]}/">{esc(p["name"])}<small>{esc(p["one_liner"])}</small></a>' for p in PRODUCTS.values()
     )
+    get = "".join(
+        f'<a href="{esc(with_ref(p["site"]))}">Get {esc(p["name"])}<small>Download or buy</small></a>' for p in PRODUCTS.values()
+    )
     social = "".join(f'<a href="{esc(s["url"])}" rel="me">{esc(s["name"])}</a>' for s in SOCIAL)
     latest_block = f'<h2>Latest articles</h2><div class="stack">{latest}<a href="/blog/">All articles</a></div>' if latest else ""
     body = f"""<main id="main" class="links-page wrap">
   <img class="logo" src="/img/choreless-logo-512.png" alt="Choreless logo" width="84" height="84">
   <h1>{esc(SITE["name"])}</h1>
   <p class="note">{esc(SITE["tagline"])}.</p>
+  <div class="stack">{get}</div>
   {latest_block}
   <h2>Tools</h2>
   <div class="stack">{tools}</div>
